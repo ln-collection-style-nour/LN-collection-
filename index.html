@@ -17,73 +17,202 @@
       --border: #2b2b30;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 76px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
     header {
       position: sticky; top: 0; z-index: 10;
-      background: rgba(15,15,16,.92); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+      background: rgba(15, 15, 16, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: #000; border: 1px solid var(--accent);
-      display: grid; place-items: center; font-weight: 800; color: var(--accent); letter-spacing: 1px;
-    }
-    .badge { font-size: 12px; padding: 5px 10px; border-radius: 999px; background: #1f291f; color: #9ae6b4; border: 1px solid #2f5e3b; cursor: pointer; }
-    .badge.closed { background: #2d1919; color: #feb2b2; border-color: #6b2c2c; }
-    .container { max-width: 540px; margin: 0 auto; padding: 16px; }
-    .hero {
-      background: linear-gradient(135deg, #1b1917, #111113);
-      border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 16px;
-    }
-    .hero h1 { margin: 0 0 6px; font-size: 20px; }
-    .hero p { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.6; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; }
-    button, .btn {
-      border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 600;
-      cursor: pointer; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .btn-primary { background: var(--accent); color: #111; }
-    .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
-    .tab { white-space: nowrap; background: var(--card); color: var(--muted); border: 1px solid var(--border); }
-    .tab.active { background: var(--text); color: #111; border-color: var(--text); }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .brand { font-weight: 700; letter-spacing: 0.5px; }
+    .tag { font-size: 11px; color: var(--accent); }
+    .container { max-width: 640px; margin: 0 auto; padding: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
-      display: flex; flex-direction: column;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
     }
-    .thumb { height: 155px; background: #23201d; display: grid; place-items: center; color: var(--accent); font-weight: 700; font-size: 13px; padding: 10px; text-align: center; }
-    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .title { font-size: 14px; font-weight: 700; }
-    .price { color: var(--accent); font-weight: 700; font-size: 14px; }
-    select, input, textarea {
+    .price { color: var(--accent); font-weight: 700; font-size: 16px; }
+    button, select, input, textarea {
       width: 100%; background: #111114; color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 13px;
+      border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; font-size: 14px;
     }
-    .loyalty-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-top: 16px;
+    button.primary {
+      background: var(--accent); color: #111111; border: none;
+      font-weight: 700; cursor: pointer;
     }
-    .stamps { display: flex; gap: 8px; margin: 12px 0; }
-    .stamp {
-      width: 38px; height: 38px; border-radius: 50%;
-      border: 1px dashed var(--accent); display: grid; place-items: center; font-size: 12px; color: var(--muted);
-    }
-    .stamp.done { background: var(--accent); color: #111; border-style: solid; font-weight: 800; }
     .modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,.72); display: none; align-items: end; z-index: 30;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      display: none; align-items: flex-end; z-index: 50;
     }
     .modal.open { display: flex; }
     .sheet {
-      width: 100%; max-width: 540px; margin: 0 auto; background: var(--card);
-      border-top-left-radius: 22px; border-top-right-radius: 22px; padding: 18px; border: 1px solid var(--border);
+      width: 100%; max-width: 540px; margin: 0 auto;
+      background: var(--card); border-top: 1px solid var(--border);
+      border-top-left-radius: 22px; border-top-right-radius: 22px; padding: 20px;
     }
     .stack { display: flex; flex-direction: column; gap: 10px; }
     .muted { color: var(--muted); font-size: 12px; }
+    .status { font-size: 13px; padding: 10px; border-radius: 10px; display: none; }
+    .status.ok { display: block; background: #153124; color: #9be7c4; }
+    .status.err { display: block; background: #38181c; color: #ffb3bc; }
     nav.bottom {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #121215;
-      border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--card); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; padding: 10px;
     }
-    nav.bottom button { background: transparent; color: var(--muted); padding: 6px 12px; }
-    nav.bottom button.
+    nav.bottom button { background: transparent; border: none; color: var(--text); width: auto; }
+    nav.bottom button.active { color: var(--accent); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">LN COLLECTION</div>
+      <div class="tag">FASHION • LIFESTYLE • BEAUTY</div>
+    </div>
+    <button type="button" style="width:auto;padding:8px 14px" onclick="openOrder()">اطلب الآن</button>
+  </header>
+
+  <main class="container">
+    <section id="tab-shop">
+      <div class="grid" id="products"></div>
+    </section>
+
+    <section id="tab-info" style="display:none">
+      <div class="card">
+        <h3>معلومات الطلب والتوصيل</h3>
+        <p class="muted">يتم تسجيل كل طلب مباشرة في جدول LN Collection Orders للمتابعة والتأكيد.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="orderModal">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="margin:0">إتمام الطلب</h3>
+        <button type="button" style="width:auto;padding:6px 12px" onclick="closeOrder()">إغلاق</button>
+      </div>
+
+      <form id="orderForm" class="stack">
+        <input type="text" id="name" placeholder="الاسم الكامل" required />
+        <input type="tel" id="phone" placeholder="رقم الهاتف" required />
+        <input type="text" id="wilaya" placeholder="الولاية (مثال: الجلفة / الجزائر)" required />
+        <input type="text" id="address" placeholder="العنوان / البلدية" required />
+        <select id="product"></select>
+        <input type="text" id="variant" placeholder="اللون أو المقاس (مثال: أسود - M)" required />
+        <input type="text" id="price" placeholder="السعر (د.ج)" readonly />
+        <button type="submit" class="primary" id="submitBtn">تأكيد الطلب</button>
+        <div class="status" id="statusMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <nav class="bottom">
+    <button type="button" class="active" id="btn-shop" onclick="switchTab('shop')">المتجر</button>
+    <button type="button" id="btn-info" onclick="switchTab('info')">المتابعة</button>
+  </nav>
+
+  <script>
+    // رابط Web App المنشور لـ LN Collection API
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxNKZtJz2m_J_MJWCDjhQOPgmBPkzfRH2b0gOsLxRtmrMVxJnv7mufic9m70AAy2vVLJw/exec";
+
+    const PRODUCTS = [
+      { title: "هودي أسود فاخر بشعار صدري", price: "4800 د.ج" },
+      { title: "طقم حجاب بني دافئ (Nour Style)", price: "6500 د.ج" },
+      { title: "ملابس رياضية نسائية صيفية", price: "5400 د.ج" }
+    ];
+
+    const productsEl = document.getElementById("products");
+    const selectEl = document.getElementById("product");
+    const priceEl = document.getElementById("price");
+    const modalEl = document.getElementById("orderModal");
+    const formEl = document.getElementById("orderForm");
+    const statusEl = document.getElementById("statusMsg");
+    const submitBtn = document.getElementById("submitBtn");
+
+    function renderProducts() {
+      productsEl.innerHTML = PRODUCTS.map((p, idx) => `
+        <article class="card">
+          <strong>${p.title}</strong>
+          <div class="price">${p.price}</div>
+          <button type="button" class="primary" onclick="openOrder(${idx})">اختيار المنتج</button>
+        </article>
+      `).join("");
+
+      selectEl.innerHTML = PRODUCTS.map((p, idx) =>
+        `<option value="${idx}">${p.title}</option>`
+      ).join("");
+
+      syncPrice();
+    }
+
+    function syncPrice() {
+      const item = PRODUCTS[Number(selectEl.value || 0)];
+      priceEl.value = item ? item.price : "";
+    }
+
+    selectEl.addEventListener("change", syncPrice);
+
+    function openOrder(index = 0) {
+      selectEl.value = String(index);
+      syncPrice();
+      statusEl.className = "status";
+      statusEl.textContent = "";
+      modalEl.classList.add("open");
+    }
+
+    function closeOrder() {
+      modalEl.classList.remove("open");
+    }
+
+    function switchTab(tab) {
+      document.getElementById("tab-shop").style.display = tab === "shop" ? "block" : "none";
+      document.getElementById("tab-info").style.display = tab === "info" ? "block" : "none";
+      document.getElementById("btn-shop").classList.toggle("active", tab === "shop");
+      document.getElementById("btn-info").classList.toggle("active", tab === "info");
+    }
+
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const selectedProduct = PRODUCTS[Number(selectEl.value || 0)];
+      const payload = {
+        name: document.getElementById("name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        wilaya: document.getElementById("wilaya").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        product: selectedProduct.title,
+        variant: document.getElementById("variant").value.trim(),
+        price: priceEl.value.trim()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري الإرسال...";
+      statusEl.className = "status";
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        statusEl.className = "status ok";
+        statusEl.textContent = "تم إرسال طلبك بنجاح! تحقق من جدول LN Collection Orders.";
+        formEl.reset();
+        syncPrice();
+      } catch (err) {
+        statusEl.className = "status err";
+        statusEl.textContent = "تعذر إرسال الطلب، حاول مرة أخرى.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "تأكيد الطلب";
+      }
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
